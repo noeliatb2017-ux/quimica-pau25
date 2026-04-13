@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estequiometría, Gases y Termodinámica · Clases Online Alfa</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap');
+
+:root {
+  --navy: #0B1F3A;
+  --navy-mid: #163354;
+  --gold: #C8821A;
+  --gold-light: #F0B429;
+  --cream: #FAF7F2;
+  --cream-dark: #F0EAE0;
+  --text: #1A1A2E;
+  --text-light: #5A607A;
+  --white: #FFFFFF;
+  --accent: #2E86AB;
+  --success: #2D6A4F;
+  --border: #D4C9B8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+/* HEADER */
+.site-header {
+  background: var(--navy);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  gap: 24px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-symbol {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--navy);
+  flex-shrink: 0;
+  letter-spacing: -1px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.brand-tagline {
+  font-size: 11px;
+  color: var(--gold-light);
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.header-badge {
+  background: rgba(200,130,26,0.15);
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* HERO BLOCK */
+.block-hero {
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+
+.block-hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(200,130,26,0.2) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.block-hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: 10%;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(46,134,171,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 40px;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.hero-subtitle {
+  color: rgba(255,255,255,0.65);
+  font-size: 15px;
+  max-width: 560px;
+  font-weight: 400;
+}
+
+.hero-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat-box {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(200,130,26,0.3);
+  border-radius: 10px;
+  padding: 14px 20px;
+  text-align: center;
+  min-width: 110px;
+}
+
+.stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--gold-light);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-top: 3px;
+}
+
+/* CONCEPTS BAR */
+.concepts-bar {
+  background: var(--navy-mid);
+  border-bottom: 2px solid rgba(200,130,26,0.3);
+}
+
+.concepts-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.concepts-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-right: 4px;
+}
+
+.concept-tag {
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.8);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* MAIN CONTENT */
+.main-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 36px 24px 60px;
+}
+
+/* EXERCISE CARD */
+.exercise-card {
+  background: var(--white);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.exercise-card:hover {
+  box-shadow: 0 4px 20px rgba(11,31,58,0.12);
+}
+
+.card-header {
+  padding: 18px 24px 16px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: start;
+  cursor: pointer;
+  user-select: none;
+}
+
+.card-header:hover { background: rgba(200,130,26,0.03); }
+
+.card-num {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+  color: var(--gold-light);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.card-content { flex: 1; }
+
+.card-year {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.card-points {
+  background: var(--cream-dark);
+  border: 1px solid var(--border);
+  color: var(--text-light);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  align-self: start;
+}
+
+.card-body {
+  border-top: 1px solid var(--cream-dark);
+  padding: 20px 24px;
+}
+
+.card-body.hidden { display: none; }
+
+/* Exercise problem */
+.problem-section {
+  background: #f8f9ff;
+  border-left: 3px solid var(--navy);
+  border-radius: 0 8px 8px 0;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.problem-intro {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.65;
+  margin-bottom: 12px;
+}
+
+.problem-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.problem-items li {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text);
+  align-items: baseline;
+}
+
+.item-label {
+  font-weight: 700;
+  color: var(--navy);
+  min-width: 22px;
+  font-size: 13px;
+}
+
+.data-row {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: rgba(200,130,26,0.06);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-light);
+  border: 1px solid rgba(200,130,26,0.2);
+}
+
+.data-label {
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 11px;
+}
+
+/* Solution */
+.solution-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 10px 14px;
+  background: var(--cream-dark);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-light);
+  width: 100%;
+  text-align: left;
+  transition: all 0.2s;
+  margin-top: 4px;
+}
+
+.solution-toggle:hover {
+  background: rgba(200,130,26,0.1);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.solution-toggle .icon {
+  transition: transform 0.2s;
+  font-size: 16px;
+}
+
+.solution-toggle.open .icon { transform: rotate(90deg); }
+
+.solution-body {
+  background: #f0faf5;
+  border: 1px solid #b7dfca;
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-top: 8px;
+  display: none;
+}
+
+.solution-body.visible { display: block; }
+
+.solution-step {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+  align-items: baseline;
+}
+
+.step-label {
+  background: var(--success);
+  color: white;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.step-text {
+  font-size: 13.5px;
+  color: #1a3a2a;
+  line-height: 1.55;
+  font-family: 'Barlow', sans-serif;
+}
+
+.step-result {
+  font-family: 'Barlow Condensed', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--success);
+  background: rgba(45,106,79,0.08);
+  padding: 6px 12px;
+  border-radius: 6px;
+  display: inline-block;
+  margin-top: 4px;
+  border: 1px solid rgba(45,106,79,0.2);
+}
+
+/* SECTION DIVIDER */
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-light);
+  padding: 0 0 10px;
+  margin: 28px 0 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title::before {
+  content: '';
+  width: 4px; height: 16px;
+  background: var(--gold);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* FOOTER */
+.site-footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 20px 24px;
+  font-size: 12px;
+  margin-top: 40px;
+}
+
+.site-footer strong { color: var(--gold-light); }
+
+/* PRINT */
+@media print {
+  .site-header { position: static; }
+  .solution-toggle, .solution-body { display: none !important; }
+  .card-body { display: block !important; }
+  .exercise-card { break-inside: avoid; }
+}
+
+@media (max-width: 680px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-stats { flex-direction: row; flex-wrap: wrap; }
+  .card-header { grid-template-columns: auto 1fr; }
+  .card-points { display: none; }
+}
+</style>
+</head>
+<body>
+
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand-logo" href="#">
+      <div class="logo-symbol">α</div>
+      <div class="brand-text">
+        <span class="brand-name">Clases Online Alfa</span>
+        <span class="brand-tagline">Química · PAU Mayores de 25 y 45 años · Comunitat Valenciana</span>
+      </div>
+    </a>
+    <div class="header-badge">BLOQUE A · 10 EJERCICIOS</div>
+  </div>
+</header>
+
+<section class="block-hero">
+  <div class="hero-inner">
+    <div>
+      <p class="hero-label">Bloque A · Dossier de ejercicios</p>
+      <h1 class="hero-title">Estequiometría, Gases y Termodinámica</h1>
+      <p class="hero-subtitle">Reactivo limitante · Ley de los gases ideales PV=nRT · Variación de entalpía ΔH · Rendimiento de reacción</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-box"><div class="stat-num">10</div><div class="stat-label">Ejercicios</div></div>
+      <div class="stat-box"><div class="stat-num">13</div><div class="stat-label">Años cubiertos</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="concepts-bar">
+  <div class="concepts-inner">
+    <span class="concepts-label">Conceptos clave:</span>
+    <span class="concept-tag">Reactivo limitante</span> <span class="concept-tag">PV=nRT</span> <span class="concept-tag">ΔH reacción</span> <span class="concept-tag">Moles y masas</span> <span class="concept-tag">Rendimiento</span> <span class="concept-tag">Gases ideales</span> <span class="concept-tag">Energía de combustión</span>
+  </div>
+</div>
+
+<main class="main-content">
+<p class="section-title">10 Ejercicios · Nivel examen oficial · Con solución guiada</p>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">01</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2017 / 2025</div>
+      <div class="card-title">Reactivo limitante + masa producto + volumen gas (Fe₂O₃ + C)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">La obtención de hierro se lleva a cabo mediante la reducción del óxido de hierro(III) con carbono en los altos hornos: Fe₂O₃(s) + 3C(s) → 2Fe(s) + 3CO(g). A partir de 1,60 kg de Fe₂O₃ y 0,540 kg de carbono:</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Identifique el reactivo limitante y justifique la respuesta. (1 pt)</span></li>
+<li><span class="item-label">b)</span><span>Calcule la masa (en kg) de hierro que se puede obtener. (0,75 pt)</span></li>
+<li><span class="item-label">c)</span><span>Calcule el volumen (en litros) de CO generado, medido a 22°C y 720 mmHg. (0,75 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>M.a.: C=12, O=16, Fe=56. R=0,082 atm·L·K⁻¹·mol⁻¹. 760 mmHg=1 atm</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">PASO a</span>
+              <span class="step-text">n(Fe₂O₃)=1600/160=10,0 mol; n(C)=540/12=45,0 mol</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">COMP.</span>
+              <span class="step-text">Fe₂O₃ necesita 3×10,0=30,0 mol C; hay 45,0 → Fe₂O₃ es el REACTIVO LIMITANTE</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">PASO b</span>
+              <span class="step-text">n(Fe)=2×10,0=20,0 mol → m=20,0×56=1120 g</span>
+            </div>
+<div class="step-result">m(Fe) = 1,12 kg</div>
+<div class="solution-step">
+              <span class="step-label">PASO c</span>
+              <span class="step-text">n(CO)=3×10,0=30,0 mol; T=295 K; P=720/760=0,9474 atm</span>
+            </div>
+<div class="step-result">V = nRT/P = 30,0×0,082×295/0,9474 ≈ 765 L</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">02</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2018</div>
+      <div class="card-title">Reactivo limitante + exceso + ΔH (SiO₂ + C → SiC)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">El carburo de silicio SiC se fabrica calentando SiO₂ y C: SiO₂(s)+3C(s)→SiC(s)+2CO(g). Se hacen reaccionar 3,00 g de SiO₂ y 4,50 g de C.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Identifique el reactivo limitante. (0,75 pt)</span></li>
+<li><span class="item-label">b)</span><span>Calcule los gramos de SiC y el exceso que queda sin reaccionar. (1 pt)</span></li>
+<li><span class="item-label">c)</span><span>Calcule la variación de entalpía estándar. ¿Endotérmica o exotérmica? (0,75 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>M.a.: C=12, O=16, Si=28,1. ΔH°f (kJ/mol): SiO₂(s)=−910,9; SiC(s)=−73,22; CO(g)=−110,5; C(s)=0</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">PASO a</span>
+              <span class="step-text">n(SiO₂)=3,00/60,1=0,0499 mol; n(C)=4,50/12=0,375 mol</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">COMP.</span>
+              <span class="step-text">SiO₂ necesita 3×0,0499=0,150 mol C; hay 0,375 → SiO₂ es el REACTIVO LIMITANTE</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">PASO b</span>
+              <span class="step-text">m(SiC)=0,0499×40,1=2,00 g; C consumido=0,150 mol → exceso=(0,375−0,150)×12=2,70 g</span>
+            </div>
+<div class="step-result">m(SiC) = 2,00 g; exceso C = 2,70 g</div>
+<div class="solution-step">
+              <span class="step-label">PASO c</span>
+              <span class="step-text">ΔH°=[−73,22+2×(−110,5)]−[−910,9+0]=−294,22+910,9=+616,7 kJ/mol</span>
+            </div>
+<div class="step-result">ΔH° = +616,7 kJ/mol → ENDOTÉRMICA</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">03</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2016</div>
+      <div class="card-title">Masa producto + volumen gas + ΔH (NaI + Cl₂ → I₂)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">La obtención de yodo se realiza por tratamiento de salmueras con cloro: 2NaI(s)+Cl₂(g)→I₂(s)+2NaCl(s). Se parte de 100 kg de NaI.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Calcule la cantidad (en kg) de yodo que se obtiene. (1 pt)</span></li>
+<li><span class="item-label">b)</span><span>¿Qué volumen (en litros) ocupa el Cl₂ necesario, medido a 127°C y 1900 mmHg? (0,75 pt)</span></li>
+<li><span class="item-label">c)</span><span>Calcule la variación de entalpía estándar. ¿Exotérmica o endotérmica? (0,75 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>M.a.: Na=23, Cl=35,5, I=126,9. ΔH°f: NaI(s)=−310,97; NaCl(s)=−411,15 kJ/mol. 760 mmHg=1 atm</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">PASO a</span>
+              <span class="step-text">n(NaI)=100×10³/149,9=667,1 mol; n(I₂)=667,1/2=333,6 mol</span>
+            </div>
+<div class="step-result">m(I₂)=333,6×253,8=84.680 g = 84,7 kg</div>
+<div class="solution-step">
+              <span class="step-label">PASO b</span>
+              <span class="step-text">T=400 K; P=1900/760=2,500 atm; V=333,6×0,082×400/2,500</span>
+            </div>
+<div class="step-result">V(Cl₂) ≈ 4381 L</div>
+<div class="solution-step">
+              <span class="step-label">PASO c</span>
+              <span class="step-text">ΔH°=2×(−411,15)−[2×(−310,97)+0]=−822,30+621,94=−200,4 kJ/mol</span>
+            </div>
+<div class="step-result">ΔH° = −200,4 kJ/mol → EXOTÉRMICA</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">04</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2015</div>
+      <div class="card-title">Moles gases + masa reactivo + volumen aire (C₃H₈)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">La combustión de propano: C₃H₈(g)+5O₂(g)→3CO₂(g)+4H₂O(g) produce 300 L de CO₂ medidos a 0,96 atm y 285 K.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Calcule los moles de CO₂ y los moles de propano que han reaccionado. (1 pt)</span></li>
+<li><span class="item-label">b)</span><span>Calcule la masa (en gramos) de propano que ha reaccionado. (0,75 pt)</span></li>
+<li><span class="item-label">c)</span><span>Calcule el volumen de aire en condiciones normales (1 atm, 273 K), sabiendo que contiene un 20% de O₂. (0,75 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>M.a.: C=12, H=1. R=0,082 atm·L/(K·mol). Nₐ=6,023×10²³</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">PASO a</span>
+              <span class="step-text">n(CO₂)=PV/RT=0,96×300/(0,082×285)=12,31 mol; n(C₃H₈)=12,31/3=4,10 mol</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">PASO b</span>
+              <span class="step-text">M(C₃H₈)=44 g/mol → m=4,10×44=180,4 g</span>
+            </div>
+<div class="step-result">m(propano) = 180,4 g</div>
+<div class="solution-step">
+              <span class="step-label">PASO c</span>
+              <span class="step-text">n(O₂)=5×4,10=20,5 mol; V(O₂)cn=20,5×22,4=459,5 L</span>
+            </div>
+<div class="step-result">V(aire)=459,5/0,20 = 2298 L</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">05</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2021</div>
+      <div class="card-title">Volumen gas + rendimiento (Si + HCl → HSiCl₃)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">El silicio se purifica mediante: Si(s)+3HCl(g)→HSiCl₃(g)+H₂(g). Se hacen reaccionar 10 g de Si con exceso de HCl.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Calcule el volumen de HSiCl₃ formado, medido a 40°C y 830 mmHg. (1,25 pt)</span></li>
+<li><span class="item-label">b)</span><span>En otro experimento, partiendo de 20 g de Si, se recogen 15,1 L de H₂ medidos a 40°C y 830 mmHg. Calcule el rendimiento. (1,25 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>M.a.: H=1, Si=28,1, Cl=35,5. 1 atm=760 mmHg; R=0,082 atm·L·K⁻¹·mol⁻¹</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">PASO a</span>
+              <span class="step-text">n(Si)=10/28,1=0,356 mol=n(HSiCl₃); T=313 K; P=830/760=1,092 atm</span>
+            </div>
+<div class="step-result">V=nRT/P=0,356×0,082×313/1,092 ≈ 8,38 L</div>
+<div class="solution-step">
+              <span class="step-label">PASO b</span>
+              <span class="step-text">n(Si)=20/28,1=0,712 mol → n(H₂)teórico=0,712 mol</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">PASO b</span>
+              <span class="step-text">n(H₂)real=PV/RT=1,092×15,1/(0,082×313)=0,641 mol</span>
+            </div>
+<div class="step-result">Rendimiento = (0,641/0,712)×100 = 90%</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">06</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2019</div>
+      <div class="card-title">ΔH reacción + calor por masa (Metanol)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">El metanol puede usarse como combustible. La reacción de combustión es: 2CH₃OH(l)+3O₂(g)→2CO₂(g)+4H₂O(l). ΔH°f: CH₃OH(l)=−238,6; CO₂(g)=−393,5; H₂O(l)=−285,8 kJ/mol.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Calcule la entalpía estándar de la reacción de combustión (en kJ/mol). (1,25 pt)</span></li>
+<li><span class="item-label">b)</span><span>Calcule la energía que se desprende al quemar 8,0 g de metanol. (1,25 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>M.a.: H=1, C=12, O=16</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">PASO a</span>
+              <span class="step-text">ΔH°=[2×(−393,5)+4×(−285,8)]−[2×(−238,6)+0]=[−787,0−1143,2]−[−477,2]</span>
+            </div>
+<div class="step-result">ΔH° = −1453,0 kJ para 2 mol → −726,5 kJ/mol</div>
+<div class="solution-step">
+              <span class="step-label">PASO b</span>
+              <span class="step-text">n(CH₃OH)=8,0/32=0,250 mol; Q=0,250×726,5</span>
+            </div>
+<div class="step-result">Q = 181,6 kJ</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">07</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2017</div>
+      <div class="card-title">Pureza mineral + volumen en m³ + masa carbono</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Reducción de Fe₂O₃ con coque: Fe₂O₃(s)+3C(s)→2Fe(s)+3CO(g). A partir de 1 tonelada de mineral se obtienen 543 kg de Fe.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Determine la pureza (% en peso de Fe₂O₃) del mineral. (1 pt)</span></li>
+<li><span class="item-label">b)</span><span>¿Qué volumen (en m³) ocupa el CO generado, recogido a 22°C y 720 mmHg? (0,75 pt)</span></li>
+<li><span class="item-label">c)</span><span>Calcule la cantidad (en kg) de carbono empleada. (0,75 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>M.a.: C=12, O=16, Fe=56. R=0,082 atm·L·K⁻¹·mol⁻¹. 760 mmHg=1 atm</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">PASO a</span>
+              <span class="step-text">n(Fe)=543000/56=9696 mol; n(Fe₂O₃)=9696/2=4848 mol; m(Fe₂O₃)=4848×160=775680 g</span>
+            </div>
+<div class="step-result">Pureza = (775680/10⁶)×100 = 77,6%</div>
+<div class="solution-step">
+              <span class="step-label">PASO b</span>
+              <span class="step-text">n(CO)=3×4848=14544 mol; T=295 K; P=0,9474 atm; V=14544×0,082×295/0,9474=373400 L</span>
+            </div>
+<div class="step-result">V(CO) = 373 m³</div>
+<div class="solution-step">
+              <span class="step-label">PASO c</span>
+              <span class="step-text">n(C)=n(CO)=14544 mol → m=14544×12=174528 g</span>
+            </div>
+<div class="step-result">m(C) = 174,5 kg</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">08</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2024</div>
+      <div class="card-title">Reactivo limitante + masa + volumen H₂ (CaH₂ + H₂O)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">El hidruro de calcio reacciona con agua: CaH₂(s)+2H₂O(l)→Ca(OH)₂(aq)+2H₂(g). Se hacen reaccionar 50,0 g de CaH₂ con 50,0 g de H₂O.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Identifique el reactivo limitante y calcule los gramos de Ca(OH)₂ que se pueden obtener. (1,25 pt)</span></li>
+<li><span class="item-label">b)</span><span>Calcule el volumen de H₂ (en litros) producido a 1,2 atm y 25°C. (1,25 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>M.a.: H=1, O=16, Ca=40. R=0,082 atm·L·K⁻¹·mol⁻¹</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">PASO a</span>
+              <span class="step-text">n(CaH₂)=50,0/42=1,190 mol; n(H₂O)=50,0/18=2,778 mol</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">COMP.</span>
+              <span class="step-text">CaH₂ necesita 2×1,190=2,381 mol H₂O; hay 2,778 → CaH₂ es LIMITANTE</span>
+            </div>
+<div class="step-result">n(Ca(OH)₂)=1,190 mol → m=1,190×74 = 88,1 g</div>
+<div class="solution-step">
+              <span class="step-label">PASO b</span>
+              <span class="step-text">n(H₂)=2×1,190=2,381 mol; V=nRT/P=2,381×0,082×298/1,2</span>
+            </div>
+<div class="step-result">V(H₂) ≈ 48,5 L</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">09</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2023</div>
+      <div class="card-title">Masa reactivo + volumen gases (Pólvora negra)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Una de las reacciones en la combustión de la pólvora negra es: 2KNO₃(s)+C(s)→K₂CO₃(s)+CO(g)+N₂(g).</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Calcule la cantidad (en gramos) de KNO₃ necesaria para reaccionar con 480 g de carbono. (1 pt)</span></li>
+<li><span class="item-label">b)</span><span>Calcule los volúmenes de N₂ y CO que se liberarán, medidos a 1 atm y 300°C, a partir de 606 g de KNO₃. (1,5 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>M.a.: C=12, N=14, O=16, K=39. R=0,082 atm·L·K⁻¹·mol⁻¹</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">PASO a</span>
+              <span class="step-text">n(C)=480/12=40 mol → n(KNO₃)=2×40=80 mol → m=80×101</span>
+            </div>
+<div class="step-result">m(KNO₃) = 8080 g</div>
+<div class="solution-step">
+              <span class="step-label">PASO b</span>
+              <span class="step-text">n(KNO₃)=606/101=6,00 mol; n(CO)=n(N₂)=6,00/2=3,00 mol; T=573 K</span>
+            </div>
+<div class="step-result">V(N₂)=V(CO)=3,00×0,082×573/1 ≈ 141 L cada uno</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">10</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2019</div>
+      <div class="card-title">Masa producto + volumen CO₂ (DEZn + O₂)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">El dietilzinc (DEZn, M=123,4 g/mol) se inflama espontáneamente con oxígeno: Zn(C₂H₅)₂(l)+7O₂(g)→ZnO(s)+4CO₂(g)+5H₂O(g). Se expone al aire 1,00 g de DEZn.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Calcule la cantidad (en gramos) de ZnO que se obtiene. (1,5 pt)</span></li>
+<li><span class="item-label">b)</span><span>Determine el volumen (en litros) de CO₂, medido a 300°C y 1 atm. (1 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>M.a.: H=1, C=12, O=16, Zn=65,4. R=0,082 atm·L·K⁻¹·mol⁻¹</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">PASO a</span>
+              <span class="step-text">n(DEZn)=1,00/123,4=8,103×10⁻³ mol; n(ZnO)=n(DEZn)=8,103×10⁻³ mol</span>
+            </div>
+<div class="step-result">m(ZnO)=8,103×10⁻³×81,4 = 0,660 g</div>
+<div class="solution-step">
+              <span class="step-label">PASO b</span>
+              <span class="step-text">n(CO₂)=4×8,103×10⁻³=3,241×10⁻² mol; T=573 K</span>
+            </div>
+<div class="step-result">V=nRT/P=3,241×10⁻²×0,082×573/1 ≈ 1,52 L</div>
+
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site-footer">
+  <strong>Clases Online Alfa</strong> · Material de preparación PAU Mayores de 25 y 45 años · Comunitat Valenciana 2013–2025<br>
+  © Clases Online Alfa · Todos los derechos reservados · Uso exclusivo alumnos
+</footer>
+
+<script>
+function toggleSolution(btn) {
+  btn.classList.toggle('open');
+  const sol = btn.nextElementSibling;
+  sol.classList.toggle('visible');
+}
+
+function toggleCard(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('hidden');
+  const arrow = header.querySelector('.card-arrow');
+  if (arrow) arrow.textContent = body.classList.contains('hidden') ? '▸' : '▾';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.card-header').forEach(h => {
+    const arrow = document.createElement('span');
+    arrow.className = 'card-arrow';
+    arrow.textContent = '▾';
+    arrow.style.cssText = 'color:var(--gold);font-size:18px;align-self:center;margin-left:4px;flex-shrink:0;';
+    h.appendChild(arrow);
+    h.addEventListener('click', () => toggleCard(h));
+  });
+});
+</script>
+</body>
+</html>

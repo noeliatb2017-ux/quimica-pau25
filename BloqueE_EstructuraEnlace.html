@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estructura Atómica y Enlace · Clases Online Alfa</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap');
+
+:root {
+  --navy: #0B1F3A;
+  --navy-mid: #163354;
+  --gold: #C8821A;
+  --gold-light: #F0B429;
+  --cream: #FAF7F2;
+  --cream-dark: #F0EAE0;
+  --text: #1A1A2E;
+  --text-light: #5A607A;
+  --white: #FFFFFF;
+  --accent: #2E86AB;
+  --success: #2D6A4F;
+  --border: #D4C9B8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+/* HEADER */
+.site-header {
+  background: var(--navy);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  gap: 24px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-symbol {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--navy);
+  flex-shrink: 0;
+  letter-spacing: -1px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.brand-tagline {
+  font-size: 11px;
+  color: var(--gold-light);
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.header-badge {
+  background: rgba(200,130,26,0.15);
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* HERO BLOCK */
+.block-hero {
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+
+.block-hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(200,130,26,0.2) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.block-hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: 10%;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(46,134,171,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 40px;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.hero-subtitle {
+  color: rgba(255,255,255,0.65);
+  font-size: 15px;
+  max-width: 560px;
+  font-weight: 400;
+}
+
+.hero-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat-box {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(200,130,26,0.3);
+  border-radius: 10px;
+  padding: 14px 20px;
+  text-align: center;
+  min-width: 110px;
+}
+
+.stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--gold-light);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-top: 3px;
+}
+
+/* CONCEPTS BAR */
+.concepts-bar {
+  background: var(--navy-mid);
+  border-bottom: 2px solid rgba(200,130,26,0.3);
+}
+
+.concepts-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.concepts-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-right: 4px;
+}
+
+.concept-tag {
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.8);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* MAIN CONTENT */
+.main-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 36px 24px 60px;
+}
+
+/* EXERCISE CARD */
+.exercise-card {
+  background: var(--white);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.exercise-card:hover {
+  box-shadow: 0 4px 20px rgba(11,31,58,0.12);
+}
+
+.card-header {
+  padding: 18px 24px 16px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: start;
+  cursor: pointer;
+  user-select: none;
+}
+
+.card-header:hover { background: rgba(200,130,26,0.03); }
+
+.card-num {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+  color: var(--gold-light);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.card-content { flex: 1; }
+
+.card-year {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.card-points {
+  background: var(--cream-dark);
+  border: 1px solid var(--border);
+  color: var(--text-light);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  align-self: start;
+}
+
+.card-body {
+  border-top: 1px solid var(--cream-dark);
+  padding: 20px 24px;
+}
+
+.card-body.hidden { display: none; }
+
+/* Exercise problem */
+.problem-section {
+  background: #f8f9ff;
+  border-left: 3px solid var(--navy);
+  border-radius: 0 8px 8px 0;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.problem-intro {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.65;
+  margin-bottom: 12px;
+}
+
+.problem-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.problem-items li {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text);
+  align-items: baseline;
+}
+
+.item-label {
+  font-weight: 700;
+  color: var(--navy);
+  min-width: 22px;
+  font-size: 13px;
+}
+
+.data-row {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: rgba(200,130,26,0.06);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-light);
+  border: 1px solid rgba(200,130,26,0.2);
+}
+
+.data-label {
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 11px;
+}
+
+/* Solution */
+.solution-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 10px 14px;
+  background: var(--cream-dark);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-light);
+  width: 100%;
+  text-align: left;
+  transition: all 0.2s;
+  margin-top: 4px;
+}
+
+.solution-toggle:hover {
+  background: rgba(200,130,26,0.1);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.solution-toggle .icon {
+  transition: transform 0.2s;
+  font-size: 16px;
+}
+
+.solution-toggle.open .icon { transform: rotate(90deg); }
+
+.solution-body {
+  background: #f0faf5;
+  border: 1px solid #b7dfca;
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-top: 8px;
+  display: none;
+}
+
+.solution-body.visible { display: block; }
+
+.solution-step {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+  align-items: baseline;
+}
+
+.step-label {
+  background: var(--success);
+  color: white;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.step-text {
+  font-size: 13.5px;
+  color: #1a3a2a;
+  line-height: 1.55;
+  font-family: 'Barlow', sans-serif;
+}
+
+.step-result {
+  font-family: 'Barlow Condensed', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--success);
+  background: rgba(45,106,79,0.08);
+  padding: 6px 12px;
+  border-radius: 6px;
+  display: inline-block;
+  margin-top: 4px;
+  border: 1px solid rgba(45,106,79,0.2);
+}
+
+/* SECTION DIVIDER */
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-light);
+  padding: 0 0 10px;
+  margin: 28px 0 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title::before {
+  content: '';
+  width: 4px; height: 16px;
+  background: var(--gold);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* FOOTER */
+.site-footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 20px 24px;
+  font-size: 12px;
+  margin-top: 40px;
+}
+
+.site-footer strong { color: var(--gold-light); }
+
+/* PRINT */
+@media print {
+  .site-header { position: static; }
+  .solution-toggle, .solution-body { display: none !important; }
+  .card-body { display: block !important; }
+  .exercise-card { break-inside: avoid; }
+}
+
+@media (max-width: 680px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-stats { flex-direction: row; flex-wrap: wrap; }
+  .card-header { grid-template-columns: auto 1fr; }
+  .card-points { display: none; }
+}
+</style>
+</head>
+<body>
+
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand-logo" href="#">
+      <div class="logo-symbol">α</div>
+      <div class="brand-text">
+        <span class="brand-name">Clases Online Alfa</span>
+        <span class="brand-tagline">Química · PAU Mayores de 25 y 45 años · Comunitat Valenciana</span>
+      </div>
+    </a>
+    <div class="header-badge">BLOQUE E · 10 EJERCICIOS</div>
+  </div>
+</header>
+
+<section class="block-hero">
+  <div class="hero-inner">
+    <div>
+      <p class="hero-label">Bloque E · Dossier de ejercicios</p>
+      <h1 class="hero-title">Estructura Atómica y Enlace</h1>
+      <p class="hero-subtitle">Configuración electrónica · Estructuras de Lewis · Teoría RPECV · Moléculas polares y apolares · Tendencias periódicas</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-box"><div class="stat-num">10</div><div class="stat-label">Ejercicios</div></div>
+      <div class="stat-box"><div class="stat-num">13</div><div class="stat-label">Años cubiertos</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="concepts-bar">
+  <div class="concepts-inner">
+    <span class="concepts-label">Conceptos clave:</span>
+    <span class="concept-tag">Config. electrónica</span> <span class="concept-tag">Lewis</span> <span class="concept-tag">RPECV</span> <span class="concept-tag">Polar/Apolar</span> <span class="concept-tag">Radio atómico</span> <span class="concept-tag">Energía ionización</span> <span class="concept-tag">Números cuánticos</span>
+  </div>
+</div>
+
+<main class="main-content">
+<p class="section-title">10 Ejercicios · Nivel examen oficial · Con solución guiada</p>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">01</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2024</div>
+      <div class="card-title">Lewis + RPECV + polar/apolar + config. electrónica (CO₂ y H₂S)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Para cada una de las moléculas CO₂ y H₂S:</p>
+      <ul class="problem-items"><li><span class="item-label">a1)</span><span>Dibuje sus estructuras electrónicas de Lewis. (0,5 pt)</span></li>
+<li><span class="item-label">a2)</span><span>Prediga sus geometrías moleculares de acuerdo con la teoría RPECV. (0,5 pt)</span></li>
+<li><span class="item-label">a3)</span><span>Razone si son polares o apolares. (0,5 pt)</span></li>
+<li><span class="item-label">b)</span><span>Escriba las configuraciones electrónicas del estado fundamental de los átomos C y S. (1 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>Z: H=1, C=6, O=8, S=16</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">CO₂</span>
+              <span class="step-text">Estructura Lewis: O=C=O (dobles enlaces, sin pares libres en C)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">RPECV</span>
+              <span class="step-text">CO₂: 2 pares enlazantes + 0 libres en C → LINEAL</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">POLAR</span>
+              <span class="step-text">CO₂: APOLAR (lineal, dipolos se cancelan)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">H₂S</span>
+              <span class="step-text">Estructura Lewis: S central con 2 enlaces S−H y 2 pares libres</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">RPECV</span>
+              <span class="step-text">H₂S: 2 pares enlazantes + 2 libres en S → ANGULAR</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">POLAR</span>
+              <span class="step-text">H₂S: POLAR (angular, momento dipolar neto ≠ 0)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">CONFIG.</span>
+              <span class="step-text">C (Z=6): 1s² 2s² 2p²</span>
+            </div>
+<div class="step-result">S (Z=16): 1s² 2s² 2p⁶ 3s² 3p⁴</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">02</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2023</div>
+      <div class="card-title">Geometría RPECV + polar/apolar + config. (CF₄ y NF₃)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Para cada una de las moléculas CF₄ y NF₃:</p>
+      <ul class="problem-items"><li><span class="item-label">a-i)</span><span>Prediga sus geometrías moleculares de acuerdo con la teoría RPECV. (1 pt)</span></li>
+<li><span class="item-label">a-ii)</span><span>Explique si son polares o apolares. (0,5 pt)</span></li>
+<li><span class="item-label">b)</span><span>Escriba las configuraciones electrónicas del estado fundamental de los átomos C y F. (1 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>Z: C=6, N=7, F=9</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">CF₄</span>
+              <span class="step-text">4 pares enlazantes + 0 pares libres en C → TETRAÉDRICA</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">POLAR CF₄</span>
+              <span class="step-text">APOLAR (tetraédrica regular, dipolos se cancelan)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">NF₃</span>
+              <span class="step-text">3 pares enlazantes + 1 par libre en N → PIRAMIDAL TRIGONAL</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">POLAR NF₃</span>
+              <span class="step-text">POLAR (piramidal, momento dipolar neto ≠ 0)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">CONFIG.</span>
+              <span class="step-text">C (Z=6): 1s² 2s² 2p²</span>
+            </div>
+<div class="step-result">F (Z=9): 1s² 2s² 2p⁵</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">03</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2018/2021</div>
+      <div class="card-title">Lewis + RPECV para 3 moléculas (CCl₄, PCl₃, Cl₂O)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Represente la estructura electrónica de Lewis y describa la geometría prevista por el modelo RPECV para las moléculas CCl₄, PCl₃ y Cl₂O. Indique si son polares o apolares.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>CCl₄: Lewis, geometría RPECV y polar/apolar. (0,5 pt)</span></li>
+<li><span class="item-label">b)</span><span>PCl₃: Lewis, geometría RPECV y polar/apolar. (0,5 pt)</span></li>
+<li><span class="item-label">c)</span><span>Cl₂O: Lewis, geometría RPECV y polar/apolar. (0,5 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>Z: C=6, O=8, P=15, Cl=17</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">CCl₄</span>
+              <span class="step-text">C central + 4 Cl; 4 pares enlazantes → TETRAÉDRICA; APOLAR (simetría perfecta)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">PCl₃</span>
+              <span class="step-text">P central + 3 Cl + 1 par libre; 3 env. + 1 libre → PIRAMIDAL TRIGONAL; POLAR</span>
+            </div>
+<div class="step-result">Cl₂O: O central + 2 Cl + 2 pares libres; 2 env. + 2 libres → ANGULAR; POLAR</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">04</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2019</div>
+      <div class="card-title">RPECV 3 moléculas + formulación (BHF₂, NCl₃, CHF₃)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Prediga la geometría y el carácter polar o apolar de las moléculas: BHF₂, NCl₃ y CHF₃.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Para cada molécula: dibuje Lewis, prediga geometría RPECV, razone si es polar o apolar. (1,5 pt)</span></li>
+<li><span class="item-label">b)</span><span>Formule o nombre: CH₃CH₂CH₂OH; Etanal; Na₃PO₄; Ácido clórico; K₂S. (1 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>Z: H=1, B=5, C=6, N=7, F=9, Cl=17</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">BHF₂</span>
+              <span class="step-text">B central, 3 pares enlazantes (0 libres) → TRIGONAL PLANA; POLAR (H≠F, asimetría)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">NCl₃</span>
+              <span class="step-text">N central, 3 env. + 1 par libre → PIRAMIDAL TRIGONAL; POLAR</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">CHF₃</span>
+              <span class="step-text">C central, 4 env. → TETRAÉDRICA; POLAR (3F≠H, asimetría en densidad electrónica)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">FORMULAC.</span>
+              <span class="step-text">1-propanol; CH₃CHO; Na₃PO₄; HClO₃; K₂S</span>
+            </div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">05</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2020</div>
+      <div class="card-title">Lewis + RPECV + polar/apolar (CH₂Cl₂)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Dibuje la estructura de Lewis de la molécula CH₂Cl₂, prediga su geometría según el modelo RPECV e indique si es polar o apolar.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>CH₂Cl₂: Lewis, geometría RPECV, polar/apolar. (1,5 pt)</span></li>
+<li><span class="item-label">b)</span><span>Formule o nombre: Butanal; 2-penteno; NaHCO₃; Ácido sulfuroso; PbCl₂. (1 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>Z: H=1, C=6, Cl=17</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">LEWIS</span>
+              <span class="step-text">C central con 2H y 2Cl; 4 pares enlazantes</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">RPECV</span>
+              <span class="step-text">TETRAÉDRICA (4 pares enlazantes, 0 libres)</span>
+            </div>
+<div class="step-result">POLAR: 2Cl y 2H son distintos → dipolos no se cancelan → momento dipolar neto ≠ 0</div>
+<div class="solution-step">
+              <span class="step-label">FORMULAC.</span>
+              <span class="step-text">CH₃CH₂CH₂CHO; CH₃CH=CHCH₂CH₃; NaHCO₃; H₂SO₃; PbCl₂</span>
+            </div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">06</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2013</div>
+      <div class="card-title">Lewis 3 moléculas + polar (PF₃, H₂S, CBr₄)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Represente la estructura electrónica de Lewis e indique la geometría prevista por el modelo RPECV para las moléculas PF₃, H₂S y CBr₄. Prediga, de manera justificada, si cada molécula es polar o no.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>PF₃, H₂S y CBr₄: Lewis, geometría y polar/apolar. (1,5 pt)</span></li>
+<li><span class="item-label">b)</span><span>Formule o nombre: 2-butanol; pentanal; CH₃CH₂CH₂OCH₃; Ca(OH)₂; HIO₄. (1 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>Z: P=15, F=9, H=1, S=16, C=6, Br=35</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">PF₃</span>
+              <span class="step-text">P + 3F + 1 par libre → PIRAMIDAL TRIGONAL; POLAR</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">H₂S</span>
+              <span class="step-text">S + 2H + 2 pares libres → ANGULAR; POLAR</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">CBr₄</span>
+              <span class="step-text">C + 4Br + 0 pares libres → TETRAÉDRICA; APOLAR (simetría tetraédrica perfecta)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">FORMULAC.</span>
+              <span class="step-text">CH₃CHOHCH₂CH₃; CH₃(CH₂)₃CHO; metilpropil éter; hidróxido de calcio; ácido peryódico</span>
+            </div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">07</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2022</div>
+      <div class="card-title">Config. electrónica + iones + radio atómico (A=17, B=19, C=20)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Considere los átomos A, B y C, con números atómicos 17, 19 y 20, respectivamente.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Escriba la configuración electrónica del estado fundamental para cada átomo. (1 pt)</span></li>
+<li><span class="item-label">b)</span><span>Escriba los iones que, con mayor facilidad, formarán estos átomos y justifique. (0,75 pt)</span></li>
+<li><span class="item-label">c)</span><span>Ordene los átomos según su radio atómico creciente y justifique. (0,75 pt)</span></li>
+</ul>
+      
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">CONFIG.</span>
+              <span class="step-text">A (Z=17, Cl): 1s²2s²2p⁶3s²3p⁵</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">CONFIG.</span>
+              <span class="step-text">B (Z=19, K): [Ar]4s¹</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">CONFIG.</span>
+              <span class="step-text">C (Z=20, Ca): [Ar]4s²</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">IONES</span>
+              <span class="step-text">A→Cl⁻ (necesita 1e⁻ para completar capa); B→K⁺ (pierde 1e⁻); C→Ca²⁺ (pierde 2e⁻)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">RADIO</span>
+              <span class="step-text">En el mismo período el radio ↓ con Z; K y Ca en período 4</span>
+            </div>
+<div class="step-result">Orden creciente de radio: Cl < Ca < K</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">08</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2021</div>
+      <div class="card-title">Configuraciones electrónicas + energía de ionización (F, S, Ca)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Escriba la configuración electrónica del estado fundamental de los átomos F (Z=9), S (Z=16) y Ca (Z=20).</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Escriba la configuración electrónica de cada átomo. (1,5 pt)</span></li>
+<li><span class="item-label">b)</span><span>Ordene, según valor creciente de la primera energía de ionización, los tres átomos. Justifique. (1 pt)</span></li>
+</ul>
+      
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">CONFIG.</span>
+              <span class="step-text">F (Z=9): 1s²2s²2p⁵</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">CONFIG.</span>
+              <span class="step-text">S (Z=16): 1s²2s²2p⁶3s²3p⁴</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">CONFIG.</span>
+              <span class="step-text">Ca (Z=20): [Ar]4s²</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">EION</span>
+              <span class="step-text">Eion ↑ al avanzar en período y ↓ al bajar en grupo</span>
+            </div>
+<div class="step-result">Orden creciente de Eion: Ca < S < F</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">09</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2020</div>
+      <div class="card-title">Config. electrónica + radios atómicos (Na, P, S, K)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Escriba la configuración electrónica del estado fundamental de los átomos C (Z=6) y Cl (Z=17).</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Escriba la configuración electrónica de C y Cl. (1 pt)</span></li>
+<li><span class="item-label">b)</span><span>Ordene en orden creciente los radios atómicos de: Na (Z=11), P (Z=15), S (Z=16) y K (Z=19). Justifique. (1,5 pt)</span></li>
+</ul>
+      
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">CONFIG.</span>
+              <span class="step-text">C (Z=6): 1s² 2s² 2p²</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">CONFIG.</span>
+              <span class="step-text">Cl (Z=17): 1s² 2s² 2p⁶ 3s² 3p⁵</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">RADIO</span>
+              <span class="step-text">Radio ↓ al avanzar en período (mayor Z efectivo); ↑ al bajar en grupo (más capas)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">ANÁLISIS</span>
+              <span class="step-text">S (Z=16) > P (Z=15) en mismo período → r(S) < r(P); Na (período 3, grupo 1) mayor radio del período 3</span>
+            </div>
+<div class="step-result">Orden creciente: S < P < Na < K</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">10</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2015/2016</div>
+      <div class="card-title">RPECV 3 moléculas + números cuánticos (CS₂, CH₄, H₂O)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Represente la estructura electrónica de Lewis e indique la geometría RPECV y el carácter polar o apolar de: CS₂, CH₄ y H₂O.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Para cada molécula: Lewis, geometría RPECV y polar/apolar. (1,5 pt)</span></li>
+<li><span class="item-label">b)</span><span>Indique cuáles de las siguientes combinaciones de números cuánticos son válidas para un átomo de O en su estado fundamental: (i) n=1,l=0,ml=1,ms=+½; (ii) n=2,l=1,ml=−1,ms=+½; (iii) n=2,l=3,ml=1,ms=−½; (iv) n=3,l=1,ml=1,ms=−½. (1 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>Z: H=1, C=6, O=8, S=16</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">CS₂</span>
+              <span class="step-text">S=C=S: 2 pares enlazantes + 0 libres en C → LINEAL; APOLAR (dipolos se cancelan)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">CH₄</span>
+              <span class="step-text">C + 4H + 0 pares libres → TETRAÉDRICA; APOLAR</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">H₂O</span>
+              <span class="step-text">O + 2H + 2 pares libres → ANGULAR; POLAR</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">(i)</span>
+              <span class="step-text">NO válida: si l=0, ml solo puede ser 0</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">(ii)</span>
+              <span class="step-text">VÁLIDA: l=1, ml=−1 ✓</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">(iii)</span>
+              <span class="step-text">NO válida: si n=2, l máximo = 1 (no puede ser 3)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">(iv)</span>
+              <span class="step-text">NO válida: n=3 no ocupado en O (Z=8)</span>
+            </div>
+
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site-footer">
+  <strong>Clases Online Alfa</strong> · Material de preparación PAU Mayores de 25 y 45 años · Comunitat Valenciana 2013–2025<br>
+  © Clases Online Alfa · Todos los derechos reservados · Uso exclusivo alumnos
+</footer>
+
+<script>
+function toggleSolution(btn) {
+  btn.classList.toggle('open');
+  const sol = btn.nextElementSibling;
+  sol.classList.toggle('visible');
+}
+
+function toggleCard(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('hidden');
+  const arrow = header.querySelector('.card-arrow');
+  if (arrow) arrow.textContent = body.classList.contains('hidden') ? '▸' : '▾';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.card-header').forEach(h => {
+    const arrow = document.createElement('span');
+    arrow.className = 'card-arrow';
+    arrow.textContent = '▾';
+    arrow.style.cssText = 'color:var(--gold);font-size:18px;align-self:center;margin-left:4px;flex-shrink:0;';
+    h.appendChild(arrow);
+    h.addEventListener('click', () => toggleCard(h));
+  });
+});
+</script>
+</body>
+</html>

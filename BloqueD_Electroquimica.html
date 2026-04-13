@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electroquímica y Reacciones Redox · Clases Online Alfa</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap');
+
+:root {
+  --navy: #0B1F3A;
+  --navy-mid: #163354;
+  --gold: #C8821A;
+  --gold-light: #F0B429;
+  --cream: #FAF7F2;
+  --cream-dark: #F0EAE0;
+  --text: #1A1A2E;
+  --text-light: #5A607A;
+  --white: #FFFFFF;
+  --accent: #2E86AB;
+  --success: #2D6A4F;
+  --border: #D4C9B8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+/* HEADER */
+.site-header {
+  background: var(--navy);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  gap: 24px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-symbol {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--navy);
+  flex-shrink: 0;
+  letter-spacing: -1px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.brand-tagline {
+  font-size: 11px;
+  color: var(--gold-light);
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.header-badge {
+  background: rgba(200,130,26,0.15);
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* HERO BLOCK */
+.block-hero {
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+
+.block-hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(200,130,26,0.2) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.block-hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: 10%;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(46,134,171,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 40px;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.hero-subtitle {
+  color: rgba(255,255,255,0.65);
+  font-size: 15px;
+  max-width: 560px;
+  font-weight: 400;
+}
+
+.hero-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat-box {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(200,130,26,0.3);
+  border-radius: 10px;
+  padding: 14px 20px;
+  text-align: center;
+  min-width: 110px;
+}
+
+.stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--gold-light);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-top: 3px;
+}
+
+/* CONCEPTS BAR */
+.concepts-bar {
+  background: var(--navy-mid);
+  border-bottom: 2px solid rgba(200,130,26,0.3);
+}
+
+.concepts-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.concepts-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-right: 4px;
+}
+
+.concept-tag {
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.8);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* MAIN CONTENT */
+.main-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 36px 24px 60px;
+}
+
+/* EXERCISE CARD */
+.exercise-card {
+  background: var(--white);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.exercise-card:hover {
+  box-shadow: 0 4px 20px rgba(11,31,58,0.12);
+}
+
+.card-header {
+  padding: 18px 24px 16px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: start;
+  cursor: pointer;
+  user-select: none;
+}
+
+.card-header:hover { background: rgba(200,130,26,0.03); }
+
+.card-num {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+  color: var(--gold-light);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.card-content { flex: 1; }
+
+.card-year {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.card-points {
+  background: var(--cream-dark);
+  border: 1px solid var(--border);
+  color: var(--text-light);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  align-self: start;
+}
+
+.card-body {
+  border-top: 1px solid var(--cream-dark);
+  padding: 20px 24px;
+}
+
+.card-body.hidden { display: none; }
+
+/* Exercise problem */
+.problem-section {
+  background: #f8f9ff;
+  border-left: 3px solid var(--navy);
+  border-radius: 0 8px 8px 0;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.problem-intro {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.65;
+  margin-bottom: 12px;
+}
+
+.problem-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.problem-items li {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text);
+  align-items: baseline;
+}
+
+.item-label {
+  font-weight: 700;
+  color: var(--navy);
+  min-width: 22px;
+  font-size: 13px;
+}
+
+.data-row {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: rgba(200,130,26,0.06);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-light);
+  border: 1px solid rgba(200,130,26,0.2);
+}
+
+.data-label {
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 11px;
+}
+
+/* Solution */
+.solution-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 10px 14px;
+  background: var(--cream-dark);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-light);
+  width: 100%;
+  text-align: left;
+  transition: all 0.2s;
+  margin-top: 4px;
+}
+
+.solution-toggle:hover {
+  background: rgba(200,130,26,0.1);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.solution-toggle .icon {
+  transition: transform 0.2s;
+  font-size: 16px;
+}
+
+.solution-toggle.open .icon { transform: rotate(90deg); }
+
+.solution-body {
+  background: #f0faf5;
+  border: 1px solid #b7dfca;
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-top: 8px;
+  display: none;
+}
+
+.solution-body.visible { display: block; }
+
+.solution-step {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+  align-items: baseline;
+}
+
+.step-label {
+  background: var(--success);
+  color: white;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.step-text {
+  font-size: 13.5px;
+  color: #1a3a2a;
+  line-height: 1.55;
+  font-family: 'Barlow', sans-serif;
+}
+
+.step-result {
+  font-family: 'Barlow Condensed', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--success);
+  background: rgba(45,106,79,0.08);
+  padding: 6px 12px;
+  border-radius: 6px;
+  display: inline-block;
+  margin-top: 4px;
+  border: 1px solid rgba(45,106,79,0.2);
+}
+
+/* SECTION DIVIDER */
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-light);
+  padding: 0 0 10px;
+  margin: 28px 0 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title::before {
+  content: '';
+  width: 4px; height: 16px;
+  background: var(--gold);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* FOOTER */
+.site-footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 20px 24px;
+  font-size: 12px;
+  margin-top: 40px;
+}
+
+.site-footer strong { color: var(--gold-light); }
+
+/* PRINT */
+@media print {
+  .site-header { position: static; }
+  .solution-toggle, .solution-body { display: none !important; }
+  .card-body { display: block !important; }
+  .exercise-card { break-inside: avoid; }
+}
+
+@media (max-width: 680px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-stats { flex-direction: row; flex-wrap: wrap; }
+  .card-header { grid-template-columns: auto 1fr; }
+  .card-points { display: none; }
+}
+</style>
+</head>
+<body>
+
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand-logo" href="#">
+      <div class="logo-symbol">α</div>
+      <div class="brand-text">
+        <span class="brand-name">Clases Online Alfa</span>
+        <span class="brand-tagline">Química · PAU Mayores de 25 y 45 años · Comunitat Valenciana</span>
+      </div>
+    </a>
+    <div class="header-badge">BLOQUE D · 10 EJERCICIOS</div>
+  </div>
+</header>
+
+<section class="block-hero">
+  <div class="hero-inner">
+    <div>
+      <p class="hero-label">Bloque D · Dossier de ejercicios</p>
+      <h1 class="hero-title">Electroquímica y Reacciones Redox</h1>
+      <p class="hero-subtitle">Ajuste por semirreacciones · Pilas voltaicas · E°celda · Identificar oxidante y reductor</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-box"><div class="stat-num">10</div><div class="stat-label">Ejercicios</div></div>
+      <div class="stat-box"><div class="stat-num">13</div><div class="stat-label">Años cubiertos</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="concepts-bar">
+  <div class="concepts-inner">
+    <span class="concepts-label">Conceptos clave:</span>
+    <span class="concept-tag">Semirreacciones</span> <span class="concept-tag">E°celda</span> <span class="concept-tag">Oxidante/Reductor</span> <span class="concept-tag">Ajuste redox</span> <span class="concept-tag">Cátodo/Ánodo</span> <span class="concept-tag">Estados de oxidación</span> <span class="concept-tag">Ajuste en medio ácido</span>
+  </div>
+</div>
+
+<main class="main-content">
+<p class="section-title">10 Ejercicios · Nivel examen oficial · Con solución guiada</p>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">01</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2019</div>
+      <div class="card-title">Pila voltaica + E° (Cd²⁺/Cd y Ag⁺/Ag)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Se prepara una pila voltaica formada por los electrodos Cd²⁺/Cd y Ag⁺/Ag en condiciones estándar.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Escriba la reacción global ajustada. Indique el oxidante y el reductor. (1,5 pt)</span></li>
+<li><span class="item-label">b)</span><span>Calcule el potencial estándar de la reacción. (1 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>E°(Ag⁺/Ag)=+0,80 V; E°(Cd²⁺/Cd)=−0,40 V</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">CÁTODO</span>
+              <span class="step-text">Mayor E° → reducción: 2Ag⁺+2e⁻→2Ag (×2)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">ÁNODO</span>
+              <span class="step-text">Oxidación: Cd→Cd²⁺+2e⁻</span>
+            </div>
+<div class="step-result">Reacción global: Cd(s)+2Ag⁺(ac)→Cd²⁺(ac)+2Ag(s)</div>
+<div class="solution-step">
+              <span class="step-label">ID.</span>
+              <span class="step-text">Oxidante: Ag⁺ (se reduce); Reductor: Cd (se oxida)</span>
+            </div>
+<div class="step-result">E°celda = E°cátodo − E°ánodo = 0,80 − (−0,40) = +1,20 V</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">02</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2017</div>
+      <div class="card-title">Ajuste redox en medio ácido + E° (Zn + NO₃⁻)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Se construye una celda electroquímica cuya ecuación global (no ajustada) es: Zn(s)+NO₃⁻(ac)+H⁺(ac)→Zn²⁺(ac)+NO(g)+H₂O(l).</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Ajuste la ecuación química anterior. (1,25 pt)</span></li>
+<li><span class="item-label">b)</span><span>Indique qué especie es el agente oxidante y cuál el agente reductor. (0,5 pt)</span></li>
+<li><span class="item-label">c)</span><span>Calcule el potencial estándar de la celda electroquímica. (0,75 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>E°(NO₃⁻/NO)=+0,96 V; E°(Zn²⁺/Zn)=−0,76 V</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">OXIDAC.</span>
+              <span class="step-text">Zn→Zn²⁺+2e⁻ (×3)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">REDUC.</span>
+              <span class="step-text">NO₃⁻+4H⁺+3e⁻→NO+2H₂O (×2)</span>
+            </div>
+<div class="step-result">3Zn+2NO₃⁻+8H⁺→3Zn²⁺+2NO+4H₂O</div>
+<div class="solution-step">
+              <span class="step-label">ID.</span>
+              <span class="step-text">Oxidante: NO₃⁻ (se reduce); Reductor: Zn (se oxida)</span>
+            </div>
+<div class="step-result">E°celda = 0,96 − (−0,76) = +1,72 V</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">03</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2015</div>
+      <div class="card-title">Semirreacciones + reacción global + E° (Br₂ + I⁻)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Se añade bromo molecular (Br₂) a una disolución acuosa que contiene yoduro de sodio (NaI) a 25°C.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Formule las semirreacciones de oxidación y reducción. (1 pt)</span></li>
+<li><span class="item-label">b)</span><span>Escriba la reacción química espontánea global y calcule el E°. (1 pt)</span></li>
+<li><span class="item-label">c)</span><span>Indique la especie oxidante y la reductora. (0,5 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>E°(Br₂/Br⁻)=+1,07 V; E°(I₂/I⁻)=+0,53 V</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">REDUC.</span>
+              <span class="step-text">Br₂+2e⁻→2Br⁻ (cátodo)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">OXIDAC.</span>
+              <span class="step-text">2I⁻→I₂+2e⁻ (ánodo)</span>
+            </div>
+<div class="step-result">Br₂(ac)+2I⁻(ac)→I₂(ac)+2Br⁻(ac)</div>
+<div class="step-result">E°=1,07−0,53=+0,54 V (espontánea, E°>0)</div>
+<div class="solution-step">
+              <span class="step-label">ID.</span>
+              <span class="step-text">Oxidante: Br₂ (se reduce); Reductor: I⁻ (se oxida)</span>
+            </div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">04</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2020</div>
+      <div class="card-title">Ajuste redox + identificación ox/red (Fe³⁺ + I⁻)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">En disolución acuosa, el catión Fe³⁺(ac) reacciona con el anión I⁻(ac), formando yodo molecular I₂(ac) y catión Fe²⁺(ac).</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Escriba la reacción global ajustada. (1,5 pt)</span></li>
+<li><span class="item-label">b)</span><span>Identifique la especie oxidante y la reductora. (1 pt)</span></li>
+</ul>
+      
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">REDUC.</span>
+              <span class="step-text">Fe³⁺+e⁻→Fe²⁺ (×2)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">OXIDAC.</span>
+              <span class="step-text">2I⁻→I₂+2e⁻ (×1)</span>
+            </div>
+<div class="step-result">2Fe³⁺(ac)+2I⁻(ac)→2Fe²⁺(ac)+I₂(ac)</div>
+<div class="solution-step">
+              <span class="step-label">ID.</span>
+              <span class="step-text">Oxidante: Fe³⁺ (se reduce a Fe²⁺); Reductor: I⁻ (se oxida a I₂)</span>
+            </div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">05</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2016</div>
+      <div class="card-title">Ajuste redox medio ácido + estados ox (Cr₂O₇²⁻ + Cl⁻)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Ajuste la siguiente ecuación química: Cr₂O₇²⁻(ac)+Cl⁻(ac)+H⁺(ac)→Cr³⁺(ac)+Cl₂(g)+H₂O(l).</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Ajuste la ecuación química. (1,5 pt)</span></li>
+<li><span class="item-label">b)</span><span>Identifique la sustancia oxidante y la reductora. (0,5 pt)</span></li>
+<li><span class="item-label">c)</span><span>Indique el estado de oxidación del Cr en Cr₂O₇²⁻ y del Cl en Cl₂. (0,5 pt)</span></li>
+</ul>
+      
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">REDUC.</span>
+              <span class="step-text">Cr₂O₇²⁻+14H⁺+6e⁻→2Cr³⁺+7H₂O (×1)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">OXIDAC.</span>
+              <span class="step-text">2Cl⁻→Cl₂+2e⁻ (×3)</span>
+            </div>
+<div class="step-result">Cr₂O₇²⁻+6Cl⁻+14H⁺→2Cr³⁺+3Cl₂+7H₂O</div>
+<div class="solution-step">
+              <span class="step-label">ID.</span>
+              <span class="step-text">Oxidante: Cr₂O₇²⁻; Reductora: Cl⁻</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">ESTADOS</span>
+              <span class="step-text">Cr en Cr₂O₇²⁻: +6; Cl en Cl₂: 0</span>
+            </div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">06</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2021</div>
+      <div class="card-title">Ajuste complejo en HCl + ox/red (Ag + KMnO₄)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Dada la ecuación química sin ajustar: Ag(s)+KMnO₄(ac)+HCl(ac)→AgCl(s)+MnCl₂(ac)+KCl(ac)+H₂O(l).</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Ajuste dicha ecuación. (1,5 pt)</span></li>
+<li><span class="item-label">b)</span><span>Indique qué especie se oxida y cuál se reduce, cuál es la oxidante y cuál la reductora. (1 pt)</span></li>
+</ul>
+      
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">REDUC.</span>
+              <span class="step-text">MnO₄⁻+8H⁺+5e⁻→Mn²⁺+4H₂O (×1)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">OXIDAC.</span>
+              <span class="step-text">Ag→Ag⁺+e⁻ (×5)</span>
+            </div>
+<div class="step-result">KMnO₄+5Ag+8HCl→5AgCl+MnCl₂+KCl+4H₂O</div>
+<div class="solution-step">
+              <span class="step-label">ID.</span>
+              <span class="step-text">Se oxida: Ag (0→+1); Se reduce: Mn (+7→+2)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">ID.</span>
+              <span class="step-text">Oxidante: KMnO₄; Reductora: Ag</span>
+            </div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">07</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2022</div>
+      <div class="card-title">Ajuste redox + afirmaciones V/F (KMnO₄ + KF + H₂SO₄)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Considere la reacción: KMnO₄(ac)+KF(ac)+H₂SO₄(ac)→MnSO₄(ac)+F₂(g)+K₂SO₄(ac)+H₂O(l).</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Ajuste la ecuación química. (1,5 pt)</span></li>
+<li><span class="item-label">b)</span><span>Indique si son verdaderas o falsas: b1) El estado de oxidación del K en KMnO₄ es diferente al del K en K₂SO₄. b2) El anión fluoruro se oxida; por tanto, es la especie oxidante. (1 pt)</span></li>
+</ul>
+      
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">REDUC.</span>
+              <span class="step-text">MnO₄⁻+8H⁺+5e⁻→Mn²⁺+4H₂O (×2)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">OXIDAC.</span>
+              <span class="step-text">2F⁻→F₂+2e⁻ (×5)</span>
+            </div>
+<div class="step-result">2KMnO₄+10KF+8H₂SO₄→2MnSO₄+5F₂+6K₂SO₄+8H₂O</div>
+<div class="solution-step">
+              <span class="step-label">b1)</span>
+              <span class="step-text">FALSO: K tiene estado de oxidación +1 tanto en KMnO₄ como en K₂SO₄</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">b2)</span>
+              <span class="step-text">FALSO: el F⁻ se oxida (pierde e⁻), por tanto es la especie REDUCTORA, no la oxidante</span>
+            </div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">08</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2024</div>
+      <div class="card-title">Identificar ox/red + ajuste (H₂SO₃ + HIO₃)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Considere la siguiente ecuación redox no ajustada: H₂SO₃(ac)+HIO₃(ac)→H₂SO₄(ac)+I₂(ac)+H₂O(l).</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Indique cuál es la especie oxidante y cuál la reductora. (1 pt)</span></li>
+<li><span class="item-label">b)</span><span>Ajuste la ecuación química anterior. (1,5 pt)</span></li>
+</ul>
+      
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">ANÁLISIS</span>
+              <span class="step-text">S en H₂SO₃: n.ox. +4 → en H₂SO₄: +6 → se OXIDA → H₂SO₃ es la REDUCTORA</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">ANÁLISIS</span>
+              <span class="step-text">I en HIO₃: n.ox. +5 → en I₂: 0 → se REDUCE → HIO₃ es la OXIDANTE</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">OXIDAC.</span>
+              <span class="step-text">H₂SO₃+H₂O→H₂SO₄+2H⁺+2e⁻ (×5)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">REDUC.</span>
+              <span class="step-text">2HIO₃+10H⁺+10e⁻→I₂+6H₂O (×1)</span>
+            </div>
+<div class="step-result">5H₂SO₃+2HIO₃→5H₂SO₄+I₂+H₂O</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">09</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2023</div>
+      <div class="card-title">Semirreacciones + E° (Sn²⁺/Sn y Ag⁺/Ag)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Se construye una pila con un electrodo de Sn en solución de Sn²⁺ 1 mol·L⁻¹ y un electrodo de Ag en solución de Ag⁺ 1 mol·L⁻¹.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Escriba las semirreacciones de oxidación y reducción, así como la reacción global ajustada. (1,5 pt)</span></li>
+<li><span class="item-label">b)</span><span>Calcule la fuerza electromotriz de la pila. (1 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>E°(Sn²⁺|Sn)=−0,14 V; E°(Ag⁺|Ag)=+0,80 V</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">ÁNODO</span>
+              <span class="step-text">Sn→Sn²⁺+2e⁻ (oxidación)</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">CÁTODO</span>
+              <span class="step-text">2Ag⁺+2e⁻→2Ag (reducción)</span>
+            </div>
+<div class="step-result">Sn(s)+2Ag⁺(ac)→Sn²⁺(ac)+2Ag(s)</div>
+<div class="step-result">E°celda = E°cátodo − E°ánodo = +0,80 − (−0,14) = +0,94 V</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">10</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2013</div>
+      <div class="card-title">Pila botón medio básico + semirreacciones (Zn + Ag₂O)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">En una pila botón reaccionan zinc Zn(s) con óxido de plata(I) Ag₂O(s) en medio básico, obteniéndose óxido de zinc ZnO(s) y plata Ag(s).</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Escriba las semirreacciones de oxidación y reducción. (1 pt)</span></li>
+<li><span class="item-label">b)</span><span>Ajuste la reacción química global. (1 pt)</span></li>
+<li><span class="item-label">c)</span><span>Indique la especie oxidante y la reductora. (0,5 pt)</span></li>
+</ul>
+      
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">OXIDAC.</span>
+              <span class="step-text">Zn+2OH⁻→ZnO+H₂O+2e⁻</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">REDUC.</span>
+              <span class="step-text">Ag₂O+H₂O+2e⁻→2Ag+2OH⁻</span>
+            </div>
+<div class="step-result">Zn(s)+Ag₂O(s)→ZnO(s)+2Ag(s)</div>
+<div class="solution-step">
+              <span class="step-label">ID.</span>
+              <span class="step-text">Oxidante: Ag₂O (Ag⁺→Ag⁰); Reductora: Zn (Zn⁰→Zn²⁺)</span>
+            </div>
+
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site-footer">
+  <strong>Clases Online Alfa</strong> · Material de preparación PAU Mayores de 25 y 45 años · Comunitat Valenciana 2013–2025<br>
+  © Clases Online Alfa · Todos los derechos reservados · Uso exclusivo alumnos
+</footer>
+
+<script>
+function toggleSolution(btn) {
+  btn.classList.toggle('open');
+  const sol = btn.nextElementSibling;
+  sol.classList.toggle('visible');
+}
+
+function toggleCard(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('hidden');
+  const arrow = header.querySelector('.card-arrow');
+  if (arrow) arrow.textContent = body.classList.contains('hidden') ? '▸' : '▾';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.card-header').forEach(h => {
+    const arrow = document.createElement('span');
+    arrow.className = 'card-arrow';
+    arrow.textContent = '▾';
+    arrow.style.cssText = 'color:var(--gold);font-size:18px;align-self:center;margin-left:4px;flex-shrink:0;';
+    h.appendChild(arrow);
+    h.addEventListener('click', () => toggleCard(h));
+  });
+});
+</script>
+</body>
+</html>

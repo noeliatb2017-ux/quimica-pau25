@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ácidos, Bases y pH · Clases Online Alfa</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap');
+
+:root {
+  --navy: #0B1F3A;
+  --navy-mid: #163354;
+  --gold: #C8821A;
+  --gold-light: #F0B429;
+  --cream: #FAF7F2;
+  --cream-dark: #F0EAE0;
+  --text: #1A1A2E;
+  --text-light: #5A607A;
+  --white: #FFFFFF;
+  --accent: #2E86AB;
+  --success: #2D6A4F;
+  --border: #D4C9B8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+/* HEADER */
+.site-header {
+  background: var(--navy);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  gap: 24px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-symbol {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--navy);
+  flex-shrink: 0;
+  letter-spacing: -1px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.brand-tagline {
+  font-size: 11px;
+  color: var(--gold-light);
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.header-badge {
+  background: rgba(200,130,26,0.15);
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* HERO BLOCK */
+.block-hero {
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+
+.block-hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(200,130,26,0.2) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.block-hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: 10%;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(46,134,171,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 40px;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.hero-subtitle {
+  color: rgba(255,255,255,0.65);
+  font-size: 15px;
+  max-width: 560px;
+  font-weight: 400;
+}
+
+.hero-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat-box {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(200,130,26,0.3);
+  border-radius: 10px;
+  padding: 14px 20px;
+  text-align: center;
+  min-width: 110px;
+}
+
+.stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--gold-light);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-top: 3px;
+}
+
+/* CONCEPTS BAR */
+.concepts-bar {
+  background: var(--navy-mid);
+  border-bottom: 2px solid rgba(200,130,26,0.3);
+}
+
+.concepts-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.concepts-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-right: 4px;
+}
+
+.concept-tag {
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.8);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* MAIN CONTENT */
+.main-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 36px 24px 60px;
+}
+
+/* EXERCISE CARD */
+.exercise-card {
+  background: var(--white);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.exercise-card:hover {
+  box-shadow: 0 4px 20px rgba(11,31,58,0.12);
+}
+
+.card-header {
+  padding: 18px 24px 16px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: start;
+  cursor: pointer;
+  user-select: none;
+}
+
+.card-header:hover { background: rgba(200,130,26,0.03); }
+
+.card-num {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+  color: var(--gold-light);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.card-content { flex: 1; }
+
+.card-year {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.card-points {
+  background: var(--cream-dark);
+  border: 1px solid var(--border);
+  color: var(--text-light);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  align-self: start;
+}
+
+.card-body {
+  border-top: 1px solid var(--cream-dark);
+  padding: 20px 24px;
+}
+
+.card-body.hidden { display: none; }
+
+/* Exercise problem */
+.problem-section {
+  background: #f8f9ff;
+  border-left: 3px solid var(--navy);
+  border-radius: 0 8px 8px 0;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.problem-intro {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.65;
+  margin-bottom: 12px;
+}
+
+.problem-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.problem-items li {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text);
+  align-items: baseline;
+}
+
+.item-label {
+  font-weight: 700;
+  color: var(--navy);
+  min-width: 22px;
+  font-size: 13px;
+}
+
+.data-row {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: rgba(200,130,26,0.06);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-light);
+  border: 1px solid rgba(200,130,26,0.2);
+}
+
+.data-label {
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 11px;
+}
+
+/* Solution */
+.solution-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 10px 14px;
+  background: var(--cream-dark);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-light);
+  width: 100%;
+  text-align: left;
+  transition: all 0.2s;
+  margin-top: 4px;
+}
+
+.solution-toggle:hover {
+  background: rgba(200,130,26,0.1);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.solution-toggle .icon {
+  transition: transform 0.2s;
+  font-size: 16px;
+}
+
+.solution-toggle.open .icon { transform: rotate(90deg); }
+
+.solution-body {
+  background: #f0faf5;
+  border: 1px solid #b7dfca;
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-top: 8px;
+  display: none;
+}
+
+.solution-body.visible { display: block; }
+
+.solution-step {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+  align-items: baseline;
+}
+
+.step-label {
+  background: var(--success);
+  color: white;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.step-text {
+  font-size: 13.5px;
+  color: #1a3a2a;
+  line-height: 1.55;
+  font-family: 'Barlow', sans-serif;
+}
+
+.step-result {
+  font-family: 'Barlow Condensed', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--success);
+  background: rgba(45,106,79,0.08);
+  padding: 6px 12px;
+  border-radius: 6px;
+  display: inline-block;
+  margin-top: 4px;
+  border: 1px solid rgba(45,106,79,0.2);
+}
+
+/* SECTION DIVIDER */
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-light);
+  padding: 0 0 10px;
+  margin: 28px 0 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title::before {
+  content: '';
+  width: 4px; height: 16px;
+  background: var(--gold);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* FOOTER */
+.site-footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 20px 24px;
+  font-size: 12px;
+  margin-top: 40px;
+}
+
+.site-footer strong { color: var(--gold-light); }
+
+/* PRINT */
+@media print {
+  .site-header { position: static; }
+  .solution-toggle, .solution-body { display: none !important; }
+  .card-body { display: block !important; }
+  .exercise-card { break-inside: avoid; }
+}
+
+@media (max-width: 680px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-stats { flex-direction: row; flex-wrap: wrap; }
+  .card-header { grid-template-columns: auto 1fr; }
+  .card-points { display: none; }
+}
+</style>
+</head>
+<body>
+
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand-logo" href="#">
+      <div class="logo-symbol">α</div>
+      <div class="brand-text">
+        <span class="brand-name">Clases Online Alfa</span>
+        <span class="brand-tagline">Química · PAU Mayores de 25 y 45 años · Comunitat Valenciana</span>
+      </div>
+    </a>
+    <div class="header-badge">BLOQUE C · 10 EJERCICIOS</div>
+  </div>
+</header>
+
+<section class="block-hero">
+  <div class="hero-inner">
+    <div>
+      <p class="hero-label">Bloque C · Dossier de ejercicios</p>
+      <h1 class="hero-title">Ácidos, Bases y pH</h1>
+      <p class="hero-subtitle">pH de ácidos y bases fuertes · Constante Ka de ácidos débiles · Neutralización · Concentración desde % masa</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-box"><div class="stat-num">10</div><div class="stat-label">Ejercicios</div></div>
+      <div class="stat-box"><div class="stat-num">13</div><div class="stat-label">Años cubiertos</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="concepts-bar">
+  <div class="concepts-inner">
+    <span class="concepts-label">Conceptos clave:</span>
+    <span class="concept-tag">pH ácido fuerte</span> <span class="concept-tag">pH base fuerte</span> <span class="concept-tag">Ka ácido débil</span> <span class="concept-tag">Volumetría</span> <span class="concept-tag">Neutralización</span> <span class="concept-tag">% masa → Molaridad</span> <span class="concept-tag">pOH</span>
+  </div>
+</div>
+
+<main class="main-content">
+<p class="section-title">10 Ejercicios · Nivel examen oficial · Con solución guiada</p>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">01</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2019</div>
+      <div class="card-title">pH ácido fuerte + volumetría (HCl)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Se preparan 500 mL de disolución añadiendo agua a 4,57 g de cloruro de hidrógeno (HCl).</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Calcule el pH de la disolución. (1,25 pt)</span></li>
+<li><span class="item-label">b)</span><span>Calcule el volumen (en mL) de disolución de NaOH 0,75 M necesario para neutralizar 100 mL de la disolución de HCl. (1,25 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>M.a.: H=1, Cl=35,5</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">PASO a</span>
+              <span class="step-text">n(HCl)=4,57/36,5=0,1252 mol; [HCl]=0,1252/0,500=0,2503 M</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">PASO a</span>
+              <span class="step-text">HCl ácido fuerte → [H⁺]=0,2503 M → pH=−log(0,2503)</span>
+            </div>
+<div class="step-result">pH = 0,60</div>
+<div class="solution-step">
+              <span class="step-label">PASO b</span>
+              <span class="step-text">n(HCl) en 100 mL=0,2503×0,100=0,02503 mol</span>
+            </div>
+<div class="step-result">V(NaOH)=0,02503/0,75=0,03337 L = 33,4 mL</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">02</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2015/2018</div>
+      <div class="card-title">pH base fuerte + mezcla con exceso (NaOH + HCl)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Se dispone de una disolución acuosa de NaOH 0,5 M.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Calcule el pH de la disolución de NaOH 0,5 M. (1 pt)</span></li>
+<li><span class="item-label">b)</span><span>Calcule el pH al mezclar 25,0 mL de NaOH 0,5 M con 5,0 mL de HCl 1 M (volúmenes aditivos). (1,5 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>Kw = 10⁻¹⁴</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">PASO a</span>
+              <span class="step-text">NaOH base fuerte: [OH⁻]=0,5 M; pOH=−log(0,5)=0,301</span>
+            </div>
+<div class="step-result">pH=14−0,301 = 13,70</div>
+<div class="solution-step">
+              <span class="step-label">PASO b</span>
+              <span class="step-text">n(NaOH)=0,025×0,5=0,0125 mol; n(HCl)=0,005×1,0=0,005 mol</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">EXCESO</span>
+              <span class="step-text">NaOH exceso=0,0125−0,005=0,0075 mol; Vtotal=30 mL=0,030 L</span>
+            </div>
+<div class="step-result">[OH⁻]=0,0075/0,030=0,250 M; pOH=0,602; pH=14−0,602 = 13,40</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">03</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2020/2021</div>
+      <div class="card-title">Volumetría + dilución para pH fijado (NaOH 0,1 M)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Calcule el volumen (en mL) de una disolución acuosa de NaOH 0,1 M necesario para:</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Neutralizar 100 mL de una disolución de HCl 0,5 M. (1,25 pt)</span></li>
+<li><span class="item-label">b)</span><span>Preparar 1 litro de otra disolución de NaOH de pH=12, adicionando la cantidad adecuada de agua. (1,25 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>Kw = 10⁻¹⁴</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">PASO a</span>
+              <span class="step-text">n(HCl)=0,100×0,5=0,0500 mol=n(NaOH)</span>
+            </div>
+<div class="step-result">V(NaOH)=0,0500/0,1=0,500 L = 500 mL</div>
+<div class="solution-step">
+              <span class="step-label">PASO b</span>
+              <span class="step-text">pH=12 → pOH=2 → [OH⁻]=0,01 M; n(NaOH)=0,01×1,00=0,01 mol</span>
+            </div>
+<div class="step-result">V(NaOH 0,1M)=0,01/0,1=0,100 L = 100 mL (luego completar con 900 mL de agua)</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">04</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2023</div>
+      <div class="card-title">Ka ácido débil desde pH + volumetría (HA + NaOH)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Se dispone de 100 mL de una disolución 0,1 M de un ácido monoprótico débil (HA). El pH de esta disolución es 3.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Calcule el valor de la constante de acidez Ka del ácido HA. (1,5 pt)</span></li>
+<li><span class="item-label">b)</span><span>¿Qué volumen de disolución 0,05 M de NaOH habrá que añadir para neutralizar completamente 100 mL de una disolución 0,1 M de HCl? (1 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>Kw = 10⁻¹⁴</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">PASO a</span>
+              <span class="step-text">pH=3 → [H⁺]=10⁻³=0,001 M</span>
+            </div>
+<div class="step-result">Ka=[H⁺]²/([HA]−[H⁺])=(10⁻³)²/(0,1−10⁻³)=10⁻⁶/0,099 = 1,01×10⁻⁵</div>
+<div class="solution-step">
+              <span class="step-label">PASO b</span>
+              <span class="step-text">n(HCl)=0,100×0,1=0,01 mol=n(NaOH)</span>
+            </div>
+<div class="step-result">V(NaOH)=0,01/0,05=0,200 L = 200 mL</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">05</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2017</div>
+      <div class="card-title">pH base fuerte + titulación inversa (NaOH + HCl)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Una disolución de NaOH contiene 2 g de NaOH en 400 mL. Para neutralizar 50 mL de esta disolución se han necesitado 31,25 mL de HCl.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Calcule el pH de la disolución de NaOH. (1,25 pt)</span></li>
+<li><span class="item-label">b)</span><span>Calcule la concentración (en mol/L) del HCl empleado. (1,25 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>M.a.: H=1, O=16, Na=23, Cl=35,5. Kw=10⁻¹⁴</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">PASO a</span>
+              <span class="step-text">n(NaOH)=2/40=0,0500 mol; [NaOH]=0,0500/0,400=0,1250 M</span>
+            </div>
+<div class="step-result">[OH⁻]=0,1250 M; pOH=0,903; pH=14−0,903 = 13,10</div>
+<div class="solution-step">
+              <span class="step-label">PASO b</span>
+              <span class="step-text">n(NaOH) en 50 mL=0,1250×0,050=0,00625 mol=n(HCl)</span>
+            </div>
+<div class="step-result">[HCl]=0,00625/0,03125 = 0,200 M</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">06</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2022</div>
+      <div class="card-title">pH ácido débil desde masa + neutralización (C₄H₈O₂)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Un ácido monoprótico de fórmula C₄H₈O₂ tiene Ka=1,5×10⁻⁵. Se pesan 3,96 g y se disuelven hasta obtener 50,0 mL de disolución.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Calcule el pH de la disolución. (1,25 pt)</span></li>
+<li><span class="item-label">b)</span><span>Calcule el volumen (en mL) de NaOH 0,5 M necesario para neutralizar el ácido. (1,25 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>M.a.: H=1, C=12, O=16</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">PASO a</span>
+              <span class="step-text">M(C₄H₈O₂)=88 g/mol; n=3,96/88=0,0450 mol; [HA]=0,0450/0,0500=0,900 M</span>
+            </div>
+<div class="solution-step">
+              <span class="step-label">PASO a</span>
+              <span class="step-text">[H⁺]≈√(Ka×C)=√(1,5×10⁻⁵×0,900)=√(1,35×10⁻⁵)=3,674×10⁻³ M</span>
+            </div>
+<div class="step-result">pH = −log(3,674×10⁻³) = 2,43</div>
+<div class="solution-step">
+              <span class="step-label">PASO b</span>
+              <span class="step-text">n(NaOH)=n(HA)=0,0450 mol</span>
+            </div>
+<div class="step-result">V(NaOH)=0,0450/0,5=0,0900 L = 90,0 mL</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">07</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2024</div>
+      <div class="card-title">pH ácido fuerte + masa base + volumetría diprótica (HI + Ca(OH)₂)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">El ácido yodhídrico HI(ac) es un ácido fuerte. Se dispone de 64 g de HI disueltos en 2 litros de disolución.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Calcule el pH de la disolución de HI. (1 pt)</span></li>
+<li><span class="item-label">b)</span><span>Calcule la masa de Ca(OH)₂ que hay que disolver para preparar 750 mL de disolución 0,1 M. (1 pt)</span></li>
+<li><span class="item-label">c)</span><span>Calcule el volumen de disolución 0,1 M de Ca(OH)₂ necesario para neutralizar 500 mL de la disolución de HI. (0,5 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>M.a.: H=1, O=16, Ca=40, I=127</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">PASO a</span>
+              <span class="step-text">n(HI)=64/128=0,500 mol; [HI]=0,500/2=0,250 M → pH=−log(0,250)</span>
+            </div>
+<div class="step-result">pH = 0,60</div>
+<div class="solution-step">
+              <span class="step-label">PASO b</span>
+              <span class="step-text">n(Ca(OH)₂)=0,1×0,750=0,0750 mol</span>
+            </div>
+<div class="step-result">m(Ca(OH)₂)=0,0750×74 = 5,55 g</div>
+<div class="solution-step">
+              <span class="step-label">PASO c</span>
+              <span class="step-text">Ca(OH)₂+2HI→CaI₂+2H₂O; n(HI)=0,250×0,500=0,125 mol → n(Ca(OH)₂)=0,125/2=0,0625 mol</span>
+            </div>
+<div class="step-result">V(Ca(OH)₂)=0,0625/0,1=0,625 L = 625 mL</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">08</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2018</div>
+      <div class="card-title">[H₃O⁺][OH⁻] desde pH + mezcla con exceso</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">El pH de una muestra biológica es 5,8.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Calcule la concentración molar (mol/L) de las especies H₃O⁺ y OH⁻. (1 pt)</span></li>
+<li><span class="item-label">b)</span><span>Calcule el pH al mezclar 25,0 mL de NaOH 0,5 M con 5,0 mL de HCl 1,0 M. (1,5 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>Kw = 1,0×10⁻¹⁴</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">PASO a</span>
+              <span class="step-text">[H₃O⁺]=10⁻⁵·⁸=1,585×10⁻⁶ M</span>
+            </div>
+<div class="step-result">[OH⁻]=10⁻¹⁴/1,585×10⁻⁶ = 6,31×10⁻⁹ M</div>
+<div class="solution-step">
+              <span class="step-label">PASO b</span>
+              <span class="step-text">n(NaOH)=0,0125 mol; n(HCl)=0,005 mol; exceso NaOH=0,0075 mol; Vtotal=0,030 L</span>
+            </div>
+<div class="step-result">[OH⁻]=0,250 M; pOH=0,602; pH = 13,40</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">09</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2014</div>
+      <div class="card-title">pH base fuerte + volumetría (LiOH + HCl)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Se dispone de 150 cm³ de una disolución 0,3 M de hidróxido de litio (LiOH).</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Calcule el pH de la disolución. (1 pt)</span></li>
+<li><span class="item-label">b)</span><span>Calcule el volumen (en mL) de disolución de HCl 0,5 M necesario para neutralizar la disolución de LiOH. (1,5 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>Kw = 10⁻¹⁴</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">PASO a</span>
+              <span class="step-text">LiOH base fuerte: [OH⁻]=0,3 M; pOH=−log(0,3)=0,523</span>
+            </div>
+<div class="step-result">pH = 14−0,523 = 13,48</div>
+<div class="solution-step">
+              <span class="step-label">PASO b</span>
+              <span class="step-text">n(LiOH)=0,150×0,3=0,045 mol=n(HCl)</span>
+            </div>
+<div class="step-result">V(HCl)=0,045/0,5=0,090 L = 90,0 mL</div>
+
+    </div>
+  </div>
+</div>
+<div class="exercise-card">
+  <div class="card-header">
+    <div class="card-num">10</div>
+    <div class="card-content">
+      <div class="card-year">PAU 2024</div>
+      <div class="card-title">% masa + densidad → Molaridad (HCl comercial)</div>
+    </div>
+    <span class="card-points">2.5 pts</span>
+  </div>
+  <div class="card-body">
+    <div class="problem-section">
+      <p class="problem-intro">Una disolución de HCl comercial tiene una riqueza del 25% en masa y una densidad de 1,12 g·mL⁻¹.</p>
+      <ul class="problem-items"><li><span class="item-label">a)</span><span>Calcule la concentración molar del HCl en dicha disolución. (1,5 pt)</span></li>
+<li><span class="item-label">b)</span><span>Calcule el pH de la disolución de HCl 0,1 M obtenida por dilución. (0,5 pt)</span></li>
+<li><span class="item-label">c)</span><span>¿Qué volumen (en mL) de la disolución comercial hay que tomar para preparar 250 mL de disolución 0,1 M? (0,5 pt)</span></li>
+</ul>
+      <div class="data-row"><span class="data-label">Datos: </span>M.a.: H=1, Cl=35,5</div>
+    </div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">
+      <span class="icon">▸</span> Ver solución guiada
+    </button>
+    <div class="solution-body">
+      <div class="solution-step">
+              <span class="step-label">PASO a</span>
+              <span class="step-text">1 L disolución: m=1000×1,12=1120 g; m(HCl)=1120×0,25=280 g</span>
+            </div>
+<div class="step-result">n(HCl)=280/36,5=7,67 mol → [HCl] = 7,67 M</div>
+<div class="solution-step">
+              <span class="step-label">PASO b</span>
+              <span class="step-text">[H⁺]=0,1 M</span>
+            </div>
+<div class="step-result">pH = −log(0,1) = 1,00</div>
+<div class="solution-step">
+              <span class="step-label">PASO c</span>
+              <span class="step-text">C₁V₁=C₂V₂: 7,67×V₁=0,1×250</span>
+            </div>
+<div class="step-result">V₁ = 3,26 mL</div>
+
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site-footer">
+  <strong>Clases Online Alfa</strong> · Material de preparación PAU Mayores de 25 y 45 años · Comunitat Valenciana 2013–2025<br>
+  © Clases Online Alfa · Todos los derechos reservados · Uso exclusivo alumnos
+</footer>
+
+<script>
+function toggleSolution(btn) {
+  btn.classList.toggle('open');
+  const sol = btn.nextElementSibling;
+  sol.classList.toggle('visible');
+}
+
+function toggleCard(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('hidden');
+  const arrow = header.querySelector('.card-arrow');
+  if (arrow) arrow.textContent = body.classList.contains('hidden') ? '▸' : '▾';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.card-header').forEach(h => {
+    const arrow = document.createElement('span');
+    arrow.className = 'card-arrow';
+    arrow.textContent = '▾';
+    arrow.style.cssText = 'color:var(--gold);font-size:18px;align-self:center;margin-left:4px;flex-shrink:0;';
+    h.appendChild(arrow);
+    h.addEventListener('click', () => toggleCard(h));
+  });
+});
+</script>
+</body>
+</html>
